@@ -1,0 +1,128 @@
+{% extends 'accounts/ccbase.html' %}
+
+{% block content %}
+
+<div class="complaints-page">
+
+    <div class="page-header">
+
+        <h1>My Complaints</h1>
+
+        <p>
+            Track the progress of your submitted complaints and review their current status.
+        </p>
+
+    </div>
+
+    {% if complaints %}
+
+        <div class="complaints-grid">
+
+            {% for complaint in complaints %}
+
+                <div class="complaint-card">
+
+                    <div class="card-top">
+
+                        <h3>
+                            {{ complaint.title }}
+                        </h3>
+
+                        <span class="status-badge status-{{ complaint.status }}">
+                            {{ complaint.get_status_display }}
+                        </span>
+
+                    </div>
+
+                    <div class="card-content">
+
+                        <div class="info-row">
+                            <span class="label">Reference</span>
+                            <span>{{ complaint.reference_number }}</span>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="label">Institution</span>
+                            <span>{{ complaint.institution }}</span>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="label">Priority</span>
+                            <span class="priority priority-{{ complaint.priority }}">
+                                {{ complaint.get_priority_display }}
+                            </span>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="label">Submitted</span>
+                            <span>{{ complaint.created_at|date:"M d, Y" }}</span>
+                        </div>
+
+                    </div>
+                    <div class="comments-section">
+
+                        <h5>Officer Updates</h5>
+                    
+                        {% for comment in complaint.comments.all %}
+                    
+                            {% if comment.user.role == 'bou_officer' %}
+                    
+                                <div class="comment-item">
+                    
+                                    <div class="comment-meta">
+                    
+                                        <strong>
+                                            {{ comment.user.get_full_name|default:comment.user.username }}
+                                        </strong>
+                    
+                                        <span>
+                                            {{ comment.created_at|date:"M d, Y H:i" }}
+                                        </span>
+                    
+                                    </div>
+                    
+                                    <p>
+                                        {{ comment.comment }}
+                                    </p>
+                    
+                                </div>
+                    
+                            {% endif %}
+                    
+                        {% empty %}
+                    
+                            <p class="no-comments">
+                                No updates from the officer yet.
+                            </p>
+                    
+                        {% endfor %}
+                    
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <h3>No Complaints Yet</h3>
+
+            <p>
+                You haven't submitted any complaints yet.
+            </p>
+
+            <a href="{% url 'submit_complaint' %}" class="btn btn-primary">
+                Submit Complaint
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

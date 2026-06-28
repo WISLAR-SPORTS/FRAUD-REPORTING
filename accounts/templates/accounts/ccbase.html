@@ -1,0 +1,584 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>
+{% block title %}
+Complaint Management System
+{% endblock %}
+</title>
+
+
+
+<!-- CSS -->
+
+<link rel="stylesheet"
+href="{% static 'accounts/css/ccbase.css' %}">
+<link rel="stylesheet"
+href="{% static 'accounts/css/dash.css' %}">
+
+
+<link rel="stylesheet"
+href="{% static 'accounts/css/submit.css' %}">
+
+
+<link rel="stylesheet"
+href="{% static 'accounts/css/complaints.css' %}">
+
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+
+{% block extra_css %}
+{% endblock %}
+
+
+</head>
+
+
+
+<body>
+
+
+
+<header>
+    <nav class="navbar-card">
+
+
+        <div class="mobile-header">
+    
+    
+            <div class="logo-section">
+    
+    
+                <img src="{% static 'accounts/images/logo.png' %}"
+                class="logo"
+                alt="Logo">
+    
+    
+                <div>
+    
+                    <h2>
+                        Fraud Report Portal
+                    </h2>
+    
+    
+                   
+    
+                </div>
+    
+    
+            </div>
+    
+    
+    
+            <button class="menu-btn" onclick="toggleMenu()">
+    
+                <i class="fa fa-bars"></i>
+    
+            </button>
+    
+    
+        </div>
+    
+    
+    
+    
+    
+        <div class="nav-links" id="sideMenu">
+    
+    
+    
+            {% if user.is_authenticated %}
+    
+    
+    
+    
+    
+                {% if user.is_superuser or user.role == 'admin' %}
+    
+    
+                    <a href="/admin/">
+    
+                        <i class="fa fa-cog"></i>
+    
+                        Admin Panel
+    
+                    </a>
+    
+    
+    
+    
+    
+                {% elif user.role == 'bou_officer' %}
+    
+    
+                    <a href="#">
+    
+                        <i class="fa fa-user-shield"></i>
+    
+                        Officer Dashboard
+    
+                    </a>
+    
+    
+    
+    
+    
+                {% elif user.role == 'citizen' %}
+    
+    
+    
+                    <a href="{% url 'citizen_dashboard' %}">
+    
+                        <i class="fa fa-home"></i>
+    
+                        Dashboard
+    
+                    </a>
+    
+    
+    
+    
+    
+                    <a href="{% url 'submit_complaint' %}">
+    
+                        <i class="fa fa-file-circle-plus"></i>
+    
+                        Submit Complaint
+    
+                    </a>
+    
+    
+    
+    
+    
+                    <a href="{% url 'my_complaints' %}">
+    
+                        <i class="fa fa-list"></i>
+    
+                        My Complaints
+    
+                    </a>
+    
+    
+    
+    
+    
+                    <a href="#"
+                    onclick="openProfileModal()">
+    
+                        <i class="fa fa-user"></i>
+    
+                        Profile
+    
+                    </a>
+    
+    
+    
+    
+                {% endif %}
+    
+    
+    
+    
+    
+                <a href="{% url 'logout' %}">
+    
+                    <i class="fa fa-sign-out-alt"></i>
+    
+                    Logout
+    
+                </a>
+    
+    
+    
+    
+    
+    
+            {% else %}
+    
+    
+    
+                <a href="{% url 'home' %}">
+    
+                    <i class="fa fa-home"></i>
+    
+                    Home
+    
+                </a>
+    
+    
+    
+    
+                <a href="{% url 'login' %}">
+    
+                    <i class="fa fa-sign-in-alt"></i>
+    
+                    Login
+    
+                </a>
+    
+    
+    
+    
+    
+                <a href="{% url 'register' %}">
+    
+                    <i class="fa fa-user-plus"></i>
+    
+                    Register
+    
+                </a>
+    
+    
+    
+    
+            {% endif %}
+    
+    
+    
+        </div>
+    
+    
+    
+    </nav>
+
+</header>
+
+
+
+
+
+
+<!-- Messages -->
+
+
+{% if messages %}
+
+
+<div class="messages">
+
+
+{% for message in messages %}
+
+
+<div class="message {{ message.tags }}">
+
+{{ message }}
+
+</div>
+
+
+{% endfor %}
+
+
+</div>
+
+
+{% endif %}
+
+
+
+
+
+
+
+<main class="container">
+
+
+{% block content %}
+
+{% endblock %}
+
+
+</main>
+
+
+
+
+
+
+
+<footer>
+
+
+<p>
+&copy; {% now "Y" %} All rights reserved.
+</p>
+
+
+<p>
+Wamani Issa
+</p>
+
+
+</footer>
+
+
+
+
+
+
+
+<script src="{% static 'accounts/js/main.js' %}"></script>
+
+
+
+
+
+<!-- PROFILE MODAL -->
+
+{% if user.is_authenticated %}
+
+
+<div id="profileModal"
+class="profile-modal">
+
+
+
+<div class="profile-card">
+
+
+
+<button class="close-btn"
+onclick="closeProfileModal()">
+
+&times;
+
+</button>
+
+
+
+
+
+<div class="profile-header">
+
+
+<div class="avatar">
+
+<i class="fa fa-user"></i>
+
+</div>
+
+
+
+<h3>
+
+{{ user.get_full_name|default:user.username }}
+
+</h3>
+
+
+
+<p>
+
+{{ user.role|title }}
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="profile-details">
+
+
+
+<p>
+
+<i class="fa fa-envelope"></i>
+
+<strong>Email:</strong>
+
+{{ user.email }}
+
+</p>
+
+
+
+
+<p>
+
+<i class="fa fa-location-dot"></i>
+
+<strong>Region:</strong>
+
+{{ user.region|default:"Not set" }}
+
+</p>
+
+
+
+
+<p>
+
+<i class="fa fa-user"></i>
+
+<strong>Username:</strong>
+
+{{ user.username }}
+
+</p>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<a href="{% url 'edit_profile' %}"
+class="edit-profile-btn">
+
+
+<i class="fa fa-pen"></i>
+
+Edit Profile
+
+
+</a>
+
+
+
+</div>
+
+
+</div>
+
+
+{% endif %}
+
+
+
+
+
+
+
+{% block extra_js %}
+<script>
+
+    function toggleMenu(){
+    
+        document
+        .getElementById("sideMenu")
+        .classList.toggle("active");
+    
+    }
+    
+    </script>
+
+<script>
+
+
+function openProfileModal(){
+
+
+let modal = document.getElementById(
+"profileModal"
+);
+
+
+if(modal){
+
+modal.style.display="flex";
+
+}
+
+
+}
+
+
+
+
+function closeProfileModal(){
+
+
+let modal = document.getElementById(
+"profileModal"
+);
+
+
+if(modal){
+
+modal.style.display="none";
+
+}
+
+
+}
+
+
+
+
+
+window.onclick=function(event){
+
+
+let modal=document.getElementById(
+"profileModal"
+);
+
+
+
+if(event.target === modal){
+
+modal.style.display="none";
+
+}
+
+
+}
+
+
+
+
+
+
+document.addEventListener(
+"keydown",
+function(event){
+
+
+if(event.key === "Escape"){
+
+closeProfileModal();
+
+}
+
+
+}
+
+);
+
+
+</script>
+
+
+{% endblock %}
+
+
+
+</body>
+
+</html>

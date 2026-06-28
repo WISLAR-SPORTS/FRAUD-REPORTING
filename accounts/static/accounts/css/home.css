@@ -1,0 +1,584 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    overflow-y:auto;
+    position:relative;
+    background:#F5F7FA;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-family:"Times New Roman", Times, serif;
+}
+
+
+/* BACKGROUND */
+
+.background-animation{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:0;
+    pointer-events:none;
+}
+
+
+.glass-circle{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(2px);
+    backdrop-filter:blur(10px);
+    animation:move 10s ease-in-out infinite alternate;
+}
+
+
+.one{
+    width:220px;
+    height:220px;
+    top:8%;
+    left:8%;
+    background:rgba(0,59,113,.18);
+}
+
+.two{
+    width:320px;
+    height:320px;
+    top:15%;
+    right:8%;
+    background:rgba(16,185,129,.18);
+    animation-duration:14s;
+}
+
+.three{
+    width:180px;
+    height:180px;
+    bottom:15%;
+    left:15%;
+    background:rgba(244,196,48,.18);
+    animation-duration:12s;
+}
+
+.four{
+    width:260px;
+    height:260px;
+    bottom:5%;
+    right:20%;
+    background:rgba(14,165,233,.16);
+    animation-duration:16s;
+}
+
+.five{
+    width:120px;
+    height:120px;
+    top:45%;
+    left:45%;
+    background:rgba(0,90,167,.15);
+    animation-duration:9s;
+}
+
+.six{
+    width:150px;
+    height:150px;
+    top:70%;
+    right:5%;
+    background:rgba(245,158,11,.15);
+    animation-duration:13s;
+}
+
+
+@keyframes move{
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(40px);
+    }
+}
+
+
+
+/* MAIN */
+
+.container{
+    width:min(95%,1200px);
+    min-height:100dvh;
+    padding:clamp(20px,5vw,40px);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    position:relative;
+    z-index:2;
+}
+
+
+.card{
+
+    width:min(90%,700px);
+    min-height:600px;
+    height:auto;
+
+    background:white;
+
+    border-radius:28px;
+
+    padding:35px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.12);
+
+}
+
+
+
+/* HEADER */
+
+.header{
+
+    display:flex;
+    align-items:center;
+    gap:18px;
+    text-align:left;
+
+}
+
+
+.logo-box{
+
+    width:100px;
+    height:100px;
+
+    flex-shrink:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.65);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.7);
+
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+
+}
+
+
+
+.logo-box img{
+
+    width:75px;
+    height:75px;
+
+    object-fit:contain;
+
+    transition:.4s;
+
+}
+
+
+
+.logo-box:hover img{
+
+    transform:scale(1.1);
+
+}
+
+
+
+.header-text h2{
+
+    color:#1a1a1a;
+
+    font-size:clamp(20px,3vw,30px);
+
+    margin-bottom:6px;
+
+}
+
+
+
+.header-text p{
+
+    color:#555;
+
+    font-size:17px;
+
+}
+
+
+
+.header-text span{
+
+    color:#777;
+
+    font-size:14px;
+
+}
+
+
+
+/* CONTENT */
+
+.system-section{
+
+    margin-top:45px;
+
+    text-align:center;
+
+}
+
+
+.system-section h1{
+
+    font-size:clamp(32px,6vw,58px);
+
+    color:#1d4ed8;
+
+    letter-spacing:2px;
+
+}
+
+
+.system-section p{
+
+    color:#555;
+
+    margin-top:10px;
+
+    font-size:clamp(14px,2vw,20px);
+
+}
+
+
+
+.system-section h3{
+
+    margin-top:18px;
+
+    color:#666;
+
+}
+
+
+
+.dots{
+
+    margin-top:30px;
+
+}
+
+
+
+.dots span{
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:#d3d3d3;
+
+    display:inline-block;
+
+    margin:0 4px;
+
+}
+
+
+
+.dots .active{
+
+    background:#2563eb;
+
+}
+
+
+
+/* BUTTONS */
+
+.button-group{
+
+    margin-top:35px;
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:20px;
+
+}
+
+
+.btn{
+
+    text-decoration:none;
+
+    width:180px;
+
+    height:60px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:18px;
+
+    font-weight:600;
+
+}
+
+
+
+.register-btn{
+
+    background:linear-gradient(135deg,#003B71,#005AA7);
+
+    color:white;
+
+}
+
+
+.login-btn{
+
+    background:white;
+
+    border:2px solid #003B71;
+
+    color:#003B71;
+
+}
+
+
+
+/* FEATURES */
+
+.features{
+
+    margin-top:35px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:clamp(20px,5vw,90px);
+
+}
+
+
+.feature{
+
+    text-align:center;
+
+}
+
+
+
+.feature i{
+
+    font-size:32px;
+
+    color:#2563eb;
+
+}
+
+
+.feature p{
+
+    color:#666;
+
+    font-size:15px;
+
+}
+
+
+
+
+/* OVERLAYS */
+
+.register-overlay,
+.login-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.35);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:flex-end;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.4s;
+
+    z-index:1000;
+
+}
+
+
+.register-overlay.active,
+.login-overlay.active{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+
+
+.register-window,
+.login-window{
+
+    width:min(95%,700px);
+
+    height:min(85vh,800px);
+
+    background:white;
+
+    border-radius:30px 30px 0 0;
+
+    overflow:hidden;
+
+    position:relative;
+
+    transform:translateY(100%);
+
+    transition:.5s;
+
+}
+
+
+
+.register-overlay.active .register-window,
+.login-overlay.active .login-window{
+
+    transform:translateY(0);
+
+}
+
+
+
+.register-window iframe,
+.login-window iframe{
+
+    width:100%;
+
+    height:100%;
+
+    border:none;
+
+}
+
+
+
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    .card{
+
+        width:95%;
+
+        padding:25px;
+
+        min-height:auto;
+
+    }
+
+
+    .header{
+
+        flex-direction:column;
+
+        text-align:center;
+
+    }
+
+
+    .button-group{
+
+        flex-direction:column;
+
+        align-items:center;
+
+    }
+
+
+    .btn{
+
+        width:100%;
+
+        max-width:300px;
+
+    }
+
+
+    .features{
+
+        gap:25px;
+
+    }
+
+}
+
+
+@media(max-width:480px){
+
+    .card{
+
+        padding:20px;
+
+        border-radius:18px;
+
+    }
+
+
+    .logo-box{
+
+        width:80px;
+
+        height:80px;
+
+    }
+
+
+    .logo-box img{
+
+        width:60px;
+
+        height:60px;
+
+    }
+
+}

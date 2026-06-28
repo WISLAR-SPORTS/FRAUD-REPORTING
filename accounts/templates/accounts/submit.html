@@ -1,0 +1,58 @@
+{% extends 'accounts/ccbase.html' %}
+
+{% block content %}
+
+<div class="form-page">
+
+    <div class="page-header">
+
+        <h1>Submit Complaint</h1>
+
+        <p>
+            Provide details about your complaint. Our team will review
+            and process it as soon as possible.
+        </p>
+
+    </div>
+
+    <div class="form-card">
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <small class="field-error">
+                            {{ field.errors|striptags }}
+                        </small>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn btn-primary">
+                    Submit Complaint
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

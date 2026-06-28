@@ -1,0 +1,394 @@
+{% extends 'accounts/ccbase.html' %}
+
+{% block content %}
+
+<div class="container">
+
+
+<h2 class="dashboard-title">
+    Welcome, {{ user.first_name|default:user.username }}
+</h2>
+
+
+<!-- Statistics Section -->
+
+<div class="dashboard-grid">
+
+
+    <div class="statcard">
+        <h4>
+            <i class="fa-solid fa-file-lines"></i>
+            Total Reports
+        </h4>
+
+        <h2>
+            {{ total_reports }}
+        </h2>
+
+        <p>
+            All fraud reports submitted
+        </p>
+    </div>
+
+
+
+    <div class="statcard">
+        <h4>
+            <i class="fa-solid fa-clock"></i>
+            Pending
+        </h4>
+
+        <h2>
+            {{ pending_reports }}
+        </h2>
+
+        <p>
+            Waiting for review
+        </p>
+    </div>
+
+
+
+    <div class="statcard">
+        <h4>
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Investigating
+        </h4>
+
+        <h2>
+            {{ investigating_reports }}
+        </h2>
+
+        <p>
+            Active investigations
+        </p>
+    </div>
+
+
+
+    <div class="statcard">
+        <h4>
+            <i class="fa-solid fa-check-circle"></i>
+            Resolved
+        </h4>
+
+        <h2>
+            {{ resolved_reports }}
+        </h2>
+
+        <p>
+            Completed cases
+        </p>
+    </div>
+
+
+
+</div>
+
+
+
+
+<!-- Quick Actions -->
+
+<h3 class="dashboard-title">
+    Quick Actions
+</h3>
+
+
+<div class="dashboard-grid">
+
+
+<div class="quickcard">
+
+<h4>
+<i class="fa-solid fa-file-circle-plus"></i>
+Submit Fraud Report
+</h4>
+
+<p>
+Report suspicious activities, scams and financial fraud.
+</p>
+
+<a href="{% url 'submit_complaint' %}" 
+class="btn btn-success">
+
+Submit
+
+</a>
+
+</div>
+
+
+
+
+<div class="quickcard">
+
+<h4>
+<i class="fa-solid fa-folder-open"></i>
+My Cases
+</h4>
+
+<p>
+View progress of your submitted reports.
+</p>
+
+<a href="{% url 'my_complaints' %}" 
+class="btn btn-success">
+
+View Cases
+
+</a>
+
+</div>
+
+
+
+
+<div class="quickcard">
+
+<h4>
+<i class="fa-solid fa-money-bill"></i>
+Financial Loss
+</h4>
+
+<h2>
+UGX {{ total_loss }}
+</h2>
+
+<p>
+Total amount reported lost.
+</p>
+
+</div>
+
+
+</div>
+
+
+
+
+
+<!-- Recent Reports -->
+
+<div class="reportcard">
+
+<h4>
+<i class="fa-solid fa-list"></i>
+Recent Reports
+</h4>
+
+
+<table class="table">
+
+<tr>
+
+<th>
+Reference
+</th>
+
+<th>
+Fraud Type
+</th>
+
+<th>
+Status
+</th>
+
+</tr>
+
+
+{% for report in recent_reports %}
+
+<tr>
+
+<td>
+{{ report.reference_number|truncatechars:12 }}
+<span class="status pending">
+    {{ report.get_status_display }}
+    </span>
+</td>
+
+
+<td>
+{{ report.get_fraud_type_display }}
+<span class="status pending">
+    {{ report.get_status_display }}
+    </span>
+</td>
+
+
+<td>
+{{ report.get_status_display }}
+<span class="status pending">
+    {{ report.get_status_display }}
+    </span>
+</td>
+
+
+</tr>
+
+
+{% empty %}
+
+<tr>
+
+<td colspan="3">
+No reports submitted yet.
+</td>
+
+</tr>
+
+{% endfor %}
+
+
+</table>
+
+</div>
+
+
+
+
+
+
+
+<!-- Investigation Updates -->
+
+<div class="dashboard-grid">
+
+
+
+<div class="invescard">
+
+<h4>
+<i class="fa-solid fa-comments"></i>
+Investigation Updates
+</h4>
+
+
+{% for comment in recent_comments %}
+
+<p>
+
+<strong>
+{{ comment.report.reference_number|truncatechars:12 }}
+</strong>
+
+<br>
+
+{{ comment.comment }}
+
+</p>
+
+<small>
+{{ comment.created_at }}
+</small>
+
+<hr>
+
+
+{% empty %}
+
+<p>
+No updates available.
+</p>
+
+
+{% endfor %}
+
+
+</div>
+
+
+
+
+
+
+<!-- Assigned Officer -->
+
+<div class="assigncard">
+
+<h4>
+<i class="fa-solid fa-user-shield"></i>
+Assigned Officers
+</h4>
+
+
+
+{% for assignment in assignments %}
+
+
+<p>
+
+<strong>
+Case:
+</strong>
+
+{{ assignment.report.reference_number|truncatechars:12 }}
+
+<br>
+
+
+<strong>
+Officer:
+</strong>
+
+{{ assignment.officer.get_full_name|default:assignment.officer.username }}
+
+
+</p>
+
+
+<hr>
+
+
+{% empty %}
+
+<p>
+No officer assigned yet.
+</p>
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<!-- Evidence -->
+
+<div class="evicard">
+
+<h4>
+<i class="fa-solid fa-paperclip"></i>
+Evidence
+</h4>
+
+
+<h2>
+{{ evidence_count }}
+</h2>
+
+
+<p>
+Files uploaded to support your reports.
+</p>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+{% endblock %}

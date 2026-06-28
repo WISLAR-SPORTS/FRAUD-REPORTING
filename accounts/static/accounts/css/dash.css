@@ -1,0 +1,797 @@
+/* ================================
+   SaaS Dashboard Theme
+   ================================ */
+
+   .status {
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+    font-weight:600;
+
+}
+
+
+.status.pending {
+
+    background:#fef3c7;
+
+    color:#92400e;
+
+}
+
+
+.status.resolved {
+
+    background:#dcfce7;
+
+    color:#166534;
+
+}
+
+
+.status.investigating {
+
+    background:#dbeafe;
+
+    color:#1e40af;
+
+}
+/* Main Container */
+
+.container {
+
+    max-width: 1400px;
+
+    margin:40px auto;
+    padding-top: 30px;
+   
+
+   
+
+   /* background-color: red;*/
+    border-radius: 30px;
+
+}
+
+
+
+/* Titles */
+
+.dashboard-title {
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+    margin: 25px 0;
+
+    color: #0f172a;
+
+    letter-spacing: -0.5px;
+
+}
+
+
+
+/* ================================
+   GRID SYSTEM
+   ================================ */
+
+
+.dashboard-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(280px,1fr)
+        );
+
+    gap: 24px;
+
+    margin-bottom: 30px;
+
+}
+
+
+
+/* ================================
+   GENERAL CARDS
+   ================================ */
+/* =====================================
+   PREMIUM GLASS SAAS CARDS
+===================================== */
+
+
+.statcard,
+.quickcard,
+.reportcard,
+.invescard,
+.assigncard,
+.evicard,
+.procard {
+
+    position: relative;
+
+    overflow: hidden;
+
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.85),
+            rgba(255,255,255,0.55)
+        );
+
+
+    backdrop-filter:
+
+        blur(20px);
+
+
+    -webkit-backdrop-filter:
+
+        blur(20px);
+
+
+    border:
+
+        1px solid
+        rgba(255,255,255,.65);
+
+
+    border-radius:
+
+        24px;
+
+
+    padding:
+
+        28px;
+
+
+    box-shadow:
+
+        0 20px 50px
+        rgba(15,23,42,.08),
+
+
+        inset 0 1px 0
+        rgba(255,255,255,.8);
+
+
+    transition:
+
+        transform .35s ease,
+        box-shadow .35s ease,
+        border .35s ease;
+
+
+}
+
+
+
+/* Animated glass shine */
+
+.statcard::before,
+.quickcard::before,
+.reportcard::before,
+.invescard::before,
+.assigncard::before,
+.evicard::before,
+.procard::before {
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    top:-80px;
+
+    right:-80px;
+
+
+    width:180px;
+
+    height:180px;
+
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(37,99,235,.25),
+            transparent 70%
+        );
+
+
+    transition:
+
+        .5s ease;
+
+
+}
+
+
+
+
+/* Hover interaction */
+
+.statcard:hover,
+.quickcard:hover,
+.reportcard:hover,
+.invescard:hover,
+.assigncard:hover,
+.evicard:hover,
+.procard:hover {
+
+
+    transform:
+
+        translateY(-10px)
+        scale(1.02);
+
+
+    border-color:
+
+        rgba(37,99,235,.35);
+
+
+    box-shadow:
+
+
+        0 30px 70px
+        rgba(37,99,235,.15),
+
+
+        0 10px 30px
+        rgba(15,23,42,.12);
+
+
+}
+
+
+
+/* Move glow on hover */
+
+.statcard:hover::before,
+.quickcard:hover::before,
+.reportcard:hover::before,
+.invescard:hover::before,
+.assigncard:hover::before,
+.evicard:hover::before,
+.procard:hover::before {
+
+
+    transform:
+
+        scale(1.5);
+
+
+}
+
+
+
+/* =====================================
+   CARD ICONS
+===================================== */
+
+
+.statcard h4 i,
+.quickcard h4 i,
+.reportcard h4 i,
+.invescard h4 i,
+.assigncard h4 i,
+.evicard h4 i,
+.procard h4 i {
+
+
+    width:45px;
+
+    height:45px;
+
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+
+    border-radius:
+
+        14px;
+
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #eff6ff,
+            #dbeafe
+        );
+
+
+    color:
+
+        #2563eb;
+
+
+    box-shadow:
+
+        0 8px 20px
+        rgba(37,99,235,.15);
+
+
+    transition:
+
+        .35s ease;
+
+
+}
+
+
+
+.statcard:hover i,
+.quickcard:hover i,
+.reportcard:hover i,
+.invescard:hover i,
+.assigncard:hover i,
+.evicard:hover i,
+.procard:hover i {
+
+
+    transform:
+
+        rotate(8deg)
+        scale(1.12);
+
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #1d4ed8
+        );
+
+
+    color:white;
+
+}
+
+
+
+/* =====================================
+   NUMBERS
+===================================== */
+
+
+.statcard h2,
+.evicard h2 {
+
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #111827,
+            #2563eb
+        );
+
+
+    -webkit-background-clip:
+
+        text;
+
+
+    background-clip:
+
+        text;
+
+
+    color:transparent;
+
+
+    font-size:42px;
+
+
+    font-weight:900;
+
+
+}
+
+
+
+/* =====================================
+   QUICK ACTION CARDS
+===================================== */
+
+
+.quickcard {
+
+
+    cursor:pointer;
+
+}
+
+
+
+.quickcard a {
+
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+
+
+/* =====================================
+   GLASS TABLE
+===================================== */
+
+
+.table {
+
+
+    background:
+
+        rgba(255,255,255,.5);
+
+
+    border-radius:
+
+        18px;
+
+
+    overflow:hidden;
+
+}
+
+
+.table th {
+
+
+    background:
+
+        rgba(241,245,249,.8);
+
+
+}
+
+
+
+.table tr {
+
+
+    transition:.25s ease;
+
+}
+
+
+
+.table tbody tr:hover {
+
+
+    background:
+
+        rgba(37,99,235,.06);
+
+
+    transform:
+
+        scale(1.01);
+
+}
+
+
+
+/* =====================================
+   DARK MODE READY
+===================================== */
+
+
+@media(prefers-color-scheme:dark){
+
+
+    .statcard,
+    .quickcard,
+    .reportcard,
+    .invescard,
+    .assigncard,
+    .evicard,
+    .procard {
+
+
+        background:
+
+        rgba(15,23,42,.75);
+
+
+        border-color:
+
+        rgba(255,255,255,.1);
+
+
+        color:white;
+
+
+    }
+
+
+}
+
+
+
+.statcard p,
+.quickcard p,
+.evicard p {
+
+
+    color:
+
+        var(--muted);
+
+
+    font-size:
+
+        14px;
+
+
+}
+
+
+
+/* ================================
+   BUTTONS
+   ================================ */
+
+
+.btn {
+
+
+    display:inline-flex;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+    margin-top:15px;
+
+
+    padding:
+
+        12px 24px;
+
+
+    border-radius:
+
+        12px;
+
+
+    text-decoration:none;
+
+
+    font-weight:600;
+
+
+    transition:.25s;
+
+
+}
+
+
+
+.btn-success {
+
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #1d4ed8
+        );
+
+
+    color:white;
+
+
+}
+
+
+
+.btn-success:hover {
+
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #1d4ed8,
+            #1e40af
+        );
+
+
+    transform:
+
+        translateY(-2px);
+
+
+}
+
+
+
+
+/* ================================
+   COMMENTS / UPDATES
+   ================================ */
+
+
+.invescard p,
+.assigncard p {
+
+
+    background:
+
+        #f8fafc;
+
+
+    padding:
+
+        15px;
+
+
+    border-radius:
+
+        12px;
+
+
+    color:
+
+        #334155;
+
+
+    line-height:
+
+        1.6;
+
+
+}
+
+
+
+.invescard small {
+
+
+    color:
+
+        #64748b;
+
+
+}
+
+
+
+
+hr {
+
+
+    border:
+
+        none;
+
+
+    height:
+
+        1px;
+
+
+    background:
+
+        var(--border);
+
+
+    margin:
+
+        18px 0;
+
+
+}
+
+
+
+/* ================================
+   PROFILE
+   ================================ */
+
+
+.procard p {
+
+
+    display:flex;
+
+    gap:10px;
+
+
+    padding:
+
+        10px 0;
+
+
+    color:
+
+        #475569;
+
+
+}
+
+
+
+.procard strong {
+
+
+    color:
+
+        #0f172a;
+
+}
+
+
+
+/* ================================
+   RESPONSIVE DESIGN
+   ================================ */
+
+
+@media(max-width:768px){
+
+
+    .container {
+
+        padding:20px;
+
+    }
+
+
+
+    .dashboard-title {
+
+        font-size:22px;
+
+    }
+
+
+
+    .statcard h2,
+    .evicard h2 {
+
+        font-size:30px;
+
+    }
+
+
+
+    .table {
+
+        display:block;
+
+        overflow-x:auto;
+
+    }
+
+
+}

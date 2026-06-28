@@ -1,0 +1,132 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank of Uganda - National Complaint Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="{% static 'accounts/css/home.css' %}">
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="background-animation">
+
+        <div class="glass-circle one"></div>
+        <div class="glass-circle two"></div>
+        <div class="glass-circle three"></div>
+        <div class="glass-circle four"></div>
+        <div class="glass-circle five"></div>
+        <div class="glass-circle six"></div>
+    
+    </div>
+<div class="container">
+
+    <div class="card">
+  
+
+
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-box">
+                <!-- Replace with your logo -->
+                <img src="{% static 'accounts/images/logo.png' %}" 
+                alt="Bank of Uganda Logo">
+            </div>
+
+            <div class="header-text">
+                <h2>Bank of Uganda</h2>
+                <p>National Complaint Management System</p>
+                <span>Secure • Transparent • Citizen-Centered</span>
+            </div>
+        </div>
+
+        <!-- System Name -->
+        <div class="system-section">
+            <h1>NCMS</h1>
+            <p>National Complaint Management System</p>
+
+            <h3 id="currentDate"></h3>
+        </div>
+
+        <!-- Indicators -->
+        <div class="dots">
+            <span class="active"></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- Buttons -->
+        <div class="button-group">
+
+            <a href="{% url 'register' %}" 
+               class="btn register-btn">
+        
+                <i class="fa-solid fa-user-plus"></i>
+        
+                Register
+        
+            </a>
+        
+        
+            <a href="{% url 'login' %}" 
+               class="btn login-btn">
+        
+                Login
+        
+                <i class="fa-solid fa-arrow-right-to-bracket"></i>
+        
+            </a>
+        
+        </div>
+        <!-- Footer -->
+        <div class="security">
+            <i class="fa-solid fa-shield-halved"></i>
+            Secure Complaint Submission & Tracking
+        </div>
+
+    </div>
+
+    <!-- Bottom Features -->
+    <div class="features">
+
+        <div class="feature">
+            <i class="fa-solid fa-lock"></i>
+            <p>Secure Data</p>
+        </div>
+
+        <div class="feature">
+            <i class="fa-solid fa-bolt"></i>
+            <p>Fast Resolution</p>
+        </div>
+
+        <div class="feature">
+            <i class="fa-solid fa-circle-check"></i>
+            <p>Easy Tracking</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+    const options = {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    };
+
+    document.getElementById('currentDate').innerHTML =
+        new Date().toLocaleDateString('en-US', options);
+</script>
+
+</body>
+</html>

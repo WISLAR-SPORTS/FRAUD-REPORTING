@@ -1,0 +1,85 @@
+{% extends "accounts/base.html" %}
+{% load static %}
+
+{% block title %}
+NCMS Login
+{% endblock %}
+
+{% block content %}
+
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-brand">
+            <div class="logo-box">
+                <!-- Replace with your logo -->
+                <img src="{% static 'accounts/images/logo.png' %}" 
+                alt="Bank of Uganda Logo">
+            </div>
+
+            <h1>NCMS</h1>
+            <div class="glass-circle one"></div>
+<div class="glass-circle two"></div>
+
+            <p>
+                Manage your system efficiently with a secure,
+                modern and reliable platform.
+            </p>
+        </div>
+
+        <div class="auth-form-section">
+
+            <div class="auth-header">
+                <h2>Welcome Back</h2>
+                <p>Sign in to continue</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+
+                    <input
+                        id="username"
+                        type="text"
+                        name="username"
+                        placeholder="Enter your username"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <input
+                        id="password"
+                        type="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Sign In
+                </button>
+                <div class="register-btn">
+                    <p>
+                        Don't have an account?
+                        <a href="{% url 'register' %}">
+                            <i class="fa-solid fa-user-plus"></i>
+                            Create Account
+                        </a>
+                    </p>
+                </div>
+            </form>
+
+           
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
